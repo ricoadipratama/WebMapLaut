@@ -51,7 +51,7 @@
         .ol-control > * {
             background-color: #f8f8f8!important;
             color: #444444!important;
-            border-radius: 20px;
+            border-radius: 0px;
         }
         .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
             color: #444444!important;
@@ -64,62 +64,95 @@
         } 
         .ol-control {
             background-color: rgba(255,255,255,.4) !important;
-            padding: 4px !important;
+            padding: 2px !important;
         } 
-        .ol-zoom .ol-zoom-in,
-		.ol-zoom .ol-zoom-out {
-		height: 1.4em;
-		width: 1.4em;
-		font-size: 1.5em;
-		line-height: 1em;
-		}
+        </style>
+
+        <style>
 
         #map {
 		width: 80%;
 		height: 80vh; 
+		position: relative;
+		touch-action: manipulation; /* Optimalkan interaksi sentuhan */
 		}
 		
-		/* CSS untuk tombol fullscreen agar berada di dalam peta */
-			.fullscreen-control {
-				position: absolute;  /* Membuat tombol mengambang di atas peta */
-				top: 10px;           /* Jarak dari atas, di bawah tombol zoom */
-				right: 10px;         /* Jarak dari kanan */
-				z-index: 1000;       /* Memastikan tombol selalu di atas */
-			}
+		/* Tombol Fullscreen dan Minimize */
+		.fullscreen-control {
+		  position: absolute;
+		  top: 10px;
+		  right: 10px;
+		  z-index: 1000;
+		}
 
-			/* Menjadi (tambahkan , .minimize-control button): */
-			.fullscreen-control button,
-			.minimize-control button {
-				background-color: white;
-				color: #333;
-				border: 1px solid #ccc;
-				box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-				width: 40px;
-				height: 40px;
-				cursor: pointer;
-				border-radius: 2px;
-				font-size: 16px;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-			}
+		.minimize-control {
+		  position: absolute;
+		  top: 10px;
+		  right: 10px;
+		  z-index: 1001;
+		  display: none; /* disembunyikan dulu */
+		}
 
-			.fullscreen-control button:hover {
-				background-color: #f4f4f4;
-			}
-			/* SECARA DEFAULT: Sembunyikan tombol minimize */
-			.minimize-control {
-				display: none;
-			}
+		/* Gaya tombol sama seperti tombol rotate OL */
+		.fullscreen-control button,
+		.minimize-control button {
+		  background-color: rgba(255, 255, 255, 1); /* transparansi sama */
+		  color: #333;
+		  border: 3px solid rgba(204, 229, 236, 1);
+		  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+		  width: 43px;
+		  height: 43px;
+		  cursor: pointer;
+		  border-radius: 4px;
+		  font-size: 16px;
+		  display: flex;
+		  align-items: center;
+		  justify-content: center;
+		  transition: background-color 0.25s ease;
+		}
 
-			/* SAAT FULLSCREEN AKTIF: Tampilkan tombol minimize... */
-			#map.is-fullscreen .minimize-control {
-				display: flex; /* atau 'block' */
-			}
+		.fullscreen-control button:hover,
+		.minimize-control button:hover {
+		  background-color: rgba(255, 255, 255, 0.6);
+		}
 
-			/* ...dan sembunyikan tombol fullscreen yang asli. */
-			#map.is-fullscreen .fullscreen-control {
-			}
+		/* Sembunyikan tombol minimize secara default */
+		.minimize-control {
+		  display: none;
+		}
+
+		/* Saat fullscreen aktif */
+		#map.is-fullscreen .fullscreen-control {
+		  display: none; /* sembunyikan tombol fullscreen */
+		}
+
+		#map.is-fullscreen .minimize-control {
+		  display: flex; /* tampilkan tombol minimize */
+		}
+
+		/* Tambahan agar tombol bisa disentuh di smartphone */
+		.fullscreen-control,
+		.minimize-control {
+		  pointer-events: auto;
+		}
+		/* LEGEND STYLE */
+		.legend-control {
+		  position: absolute;
+		  bottom: 10px;
+		  left: 10px;
+		  z-index: 1001;
+		  background-color: rgba(255,255,255,0.8);
+		  border-radius: 8px;
+		  padding: 6px;
+		  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+		  backdrop-filter: blur(4px);
+		}
+
+		.legend-control img {
+		  display: block;
+		  max-width: 200px;   /* atur ukuran legenda */
+		  height: auto;
+		}
         </style>
 </head>
 
@@ -174,22 +207,22 @@
       <center>    
 		<div id="map" style="position: relative; width: 80%; height: 80vh;">
 
-			<div class="fullscreen-control" style="position: absolute; top: 10px; right: 10px; z-index: 1000;">
+			<div class="fullscreen-control" style="position: absolute; top: 60px; right: 10px; z-index: 1000;">
 				<button title="Lihat Layar Penuh" style="...">
 					<i class="bi bi-arrows-fullscreen"></i>
 				</button>
 			</div>
 
-			<div class="minimize-control" style="position: absolute; top: 10px; right: 10px; z-index: 1000;">
+			<div class="minimize-control" style="position: absolute; top: 60px; right: 10px; z-index: 1000;">
 				<button title="Keluar dari Layar Penuh" style="...">
 					<i class="bi bi-fullscreen-exit"></i>
 				</button>
 			</div>
-
-			<div class="map-logo" style="position: absolute; bottom: 20px; left: 20px; z-index: 1001; ...">
-				<a href="index.html" class="logo d-flex align-items-center">
-					<h4 class="sitename">Web Map Laut</h4>
-				</a>
+			  <!-- 🔽 Tambahkan kode legenda di sini -->
+			  <div class="legend-control">
+				<img src="assets/img/legenda.png" alt="Legenda Zona Kedalaman">
+			  </div>
+			  <!-- 🔼 -->
 			</div>
 
 			<div id="popup" class="ol-popup">
@@ -198,15 +231,13 @@
 			</div>
 
 </div>
-        <script src="resources/qgis2web_expressions.js"></script>
-		<script src="resources/proj4.js"></script>
-        <script>proj4.defs('EPSG:4326','+proj=longlat +datum=WGS84 +no_defs');</script>
+		<script src="resources/qgis2web_expressions.js"></script>
         <script src="./resources/functions.js"></script>
         <script src="./resources/ol.js"></script>
         <script src="./resources/ol-layerswitcher.js"></script>
         <script src="resources/photon-geocoder-autocomplete.min.js"></script>
-        <script src="layers/Daratan_3.js"></script>
-        <script src="styles/Daratan_3_style.js"></script>
+        <script src="layers/ZonaKedalamanmeter_3.js"></script><script src="layers/Daratan_4.js"></script>
+        <script src="styles/ZonaKedalamanmeter_3_style.js"></script><script src="styles/Daratan_4_style.js"></script>
         <script src="./layers/layers.js" type="text/javascript"></script> 
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
@@ -257,49 +288,61 @@
   <script src="assets/js/main.js"></script>
 	<script>
 	document.addEventListener('DOMContentLoaded', function() {
-		const mapElement = document.getElementById('map');
-		const fullscreenButton = document.querySelector('.fullscreen-control button');
-		const minimizeButton = document.querySelector('.minimize-control button'); // Tombol BARU
+	  const mapElement = document.getElementById('map');
+	  const fullscreenButton = document.querySelector('.fullscreen-control button');
+	  const minimizeButton = document.querySelector('.minimize-control button');
 
-		// Event listener untuk tombol fullscreen asli
-		if (fullscreenButton) {
-			fullscreenButton.addEventListener('click', function() {
-				if (mapElement.requestFullscreen) {
-					mapElement.requestFullscreen();
-				} else if (mapElement.webkitRequestFullscreen) { // Safari
-					mapElement.webkitRequestFullscreen();
-				}
-			});
+	  // Fungsi masuk fullscreen
+	  function enterFullscreen() {
+		if (mapElement.requestFullscreen) {
+		  mapElement.requestFullscreen();
+		} else if (mapElement.webkitRequestFullscreen) { // Safari
+		  mapElement.webkitRequestFullscreen();
+		} else if (mapElement.msRequestFullscreen) { // IE/Edge lama
+		  mapElement.msRequestFullscreen();
 		}
+	  }
 
-		// Event listener untuk tombol minimize BARU
-		if (minimizeButton) {
-			minimizeButton.addEventListener('click', function() {
-				if (document.exitFullscreen) {
-					document.exitFullscreen();
-				} else if (document.webkitExitFullscreen) { // Safari
-					document.webkitExitFullscreen();
-				}
-			});
+	  // Fungsi keluar fullscreen
+	  function exitFullscreen() {
+		if (document.exitFullscreen) {
+		  document.exitFullscreen();
+		} else if (document.webkitExitFullscreen) {
+		  document.webkitExitFullscreen();
+		} else if (document.msExitFullscreen) {
+		  document.msExitFullscreen();
 		}
+	  }
 
-		// Fungsi untuk menangani perubahan status fullscreen
-		function handleFullscreenChange() {
-			const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+	  // Tambahkan dukungan event click & touchstart
+	  if (fullscreenButton) {
+		fullscreenButton.addEventListener('click', enterFullscreen);
+		fullscreenButton.addEventListener('touchstart', function(e) {
+		  e.preventDefault(); // cegah double tap zoom
+		  enterFullscreen();
+		}, {passive: false});
+	  }
 
-			if (isFullscreen) {
-				// Saat masuk fullscreen, tambahkan kelas 'is-fullscreen' ke peta
-				mapElement.classList.add('is-fullscreen');
-			} else {
-				// Saat keluar fullscreen, hapus kelas 'is-fullscreen' dari peta
-				mapElement.classList.remove('is-fullscreen');
-			}
+	  if (minimizeButton) {
+		minimizeButton.addEventListener('click', exitFullscreen);
+		minimizeButton.addEventListener('touchstart', function(e) {
+		  e.preventDefault();
+		  exitFullscreen();
+		}, {passive: false});
+	  }
+
+	  // Deteksi perubahan status fullscreen
+	  function handleFullscreenChange() {
+		const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+		if (isFullscreen) {
+		  mapElement.classList.add('is-fullscreen');
+		} else {
+		  mapElement.classList.remove('is-fullscreen');
 		}
+	  }
 
-		// Daftarkan fungsi handleFullscreenChange ke event browser
-		document.addEventListener('fullscreenchange', handleFullscreenChange);
-		document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-
+	  document.addEventListener('fullscreenchange', handleFullscreenChange);
+	  document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
 	});
 	</script>
 
