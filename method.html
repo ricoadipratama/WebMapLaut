@@ -81,7 +81,7 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Method</h2>
-        <p>Metode yang digunakan untuk membuat zona kedalaman dasar laut adalah algoritma konsentrasi Klorofil-a (Chl-a).</p>
+        <p>Metode yang digunakan untuk membuat kelas kedalaman dasar laut adalah algoritma Stumpf berbasis parameter klorofil-a (Chl-a).</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -108,12 +108,12 @@
 			<div class="col-lg-10 content">
             <h2>Parameter Estimasi Konsentrasi Klorofil-a</h2>
 			<p class="py-3">
-              Parameter estimasi batimetri (M0 dan M1) dihitung dengan menggunakan nilai konsentrasi Klorofil-a (Chla) sebagai representasi 
+              Parameter estimasi batimetri (M0 dan M1) dihitung dengan menggunakan nilai konsentrasi Klorofil-a (Chl-a) sebagai representasi 
 			  perairan lepas pantai yang bersih. Nilai parameter estimasi dapat dihitung menggunakan persamaan (II.6)(Mobley, 1995; Morel & 
 			  Maritorena, 2001; Team, 2017).
 			  
-              Klorofil-a (Chla) merupakan IOP dominan di perairan laut yang bersih dengan kekeruhan dan kontaminasi dari sedimen terestrial 
-			  minimal. Setelah indeks redaman cahaya diperoleh, konsentrasi klorofil-a (Chla, mg m-3) diturunkan dari persamaan empiris. Nilai 
+              Klorofil-a (Chl-a) merupakan IOP dominan di perairan laut yang bersih dengan kekeruhan dan kontaminasi dari sedimen terestrial 
+			  minimal. Setelah indeks redaman cahaya diperoleh, konsentrasi klorofil-a (Chl-a, mg m-3) diturunkan dari persamaan empiris. Nilai 
 			  klorofil-a dapat dihitung menggunakan persamaan (II.7)(Hu dkk., 2012).
               
 			  Pada perairan dalam secara optik, indeks redaman cahaya (ω, sr-1) kolom air pada citra satelit diestimasi untuk perairan yang 
@@ -125,29 +125,44 @@
 		</div>
     </section><!-- /About Section -->
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills section">
+    <!-- About Section -->
+    <section id="about" class="about section">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Evaluasi</h2>
-              <div class="container" data-aos="fade-up" data-aos-delay="100">
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row gy-4 justify-content-center">
           <div class="col-lg-4">
-            <img src="assets/img/benoa.jpg" class="img-fluid" alt="">
+            <img src="assets/img/tabelpetadasar.png" class="img-fluid" alt="">
           </div>
-          <div class="col-lg-6 content">
-			<br><br><br>
-			<p>
-              Validasi hasil nilai kedalaman perairan dangkal akan dibandingkan dengan peta nautical chart yang telah dilakukan georeferencing. 
-			  Titik-titik sampel untuk validasi kedalaman dipilih dari peta nautical chart. Titik-titik sampel tersebut harus memiliki koordinat 
-			  2D yang sama antara peta nautical chart dan hasil perhitungan nilai kedalaman. Namun, perbedaan nilai dapat terjadi pada bagian 
-			  kedalaman.
+          <div class="col-lg-8 content">
+            <h2>Ketelitian Peta Dasar</h2>
+            <p>
+			  Uji ketelitian nilai kedalaman dasar laut mengacu  pada SNI 8202 Tahun 2015 tentang Ketelitian Peta Dasar. Peta dasar terdiri 
+			  atas peta Rupabumi Indonesia (RBI), Lingkungan Pantai Indonesia (LPI), dan Lingkungan Laut Nasional (LLN). BSN (2015) menyatakan
+			  standar ketelitian geometrik peta LPI yang sesuai dengan skala tertera pada Tabel II.2. Proses validasi ini penting untuk memastikan
+			  bahwa data yang dihasilkan dapat digunakan secara akurat dalam berbagai analisis kelautan.
             </p>
 			</div>
         </div>
-	</section>
+		
+        <div class="row gy-4 justify-content-center">
+          <div class="col-lg-4">
+            <img src="assets/img/rmsez.png" class="img-fluid" alt="">
+          </div>
+          <div class="col-lg-8 content">
+            <p>
+				Pengujian ketelitian posisi vertikal untuk nilai kedalaman mengasumsikan distribusi normal kesalahan pada tingkat kepercayaan 95% 
+				melalui persamaan sebagai berikut: CL95 = 1,960 x RMSEz. Nilai dapat dihitung menggunakan persamaan (II.10).
+            </p>
+			</div>
+        </div>
+		</div>
+    </section><!-- /About Section -->
+	
   <footer id="footer" class="footer light-background">
 
     <div class="container">

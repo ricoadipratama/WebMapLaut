@@ -19,7 +19,7 @@
 .ol-rotate.ol-hidden{opacity:1;visibility:visible;transition:opacity .25s linear,visibility 0s linear .25s}
 .ol-zoom-extent{top:4.643em;left:.5em}
 .ol-full-screen{right:.5em;top:.5em}
-.ol-control button{display:block;margin:1px;padding:0;color:#fff;font-size:1.14em;font-weight:700;text-decoration:none;text-align:center;height:2.375em;width:2.375em;line-height:.4em;background-color:rgba(0,60,136,.5);border:none;border-radius:2px}
+.ol-control button{display:block;margin:1px;padding:0;color:#fff;font-size:1.14em;font-weight:700;text-decoration:none;text-align:center;height:2em;width:2em;line-height:.4em;background-color:rgba(0,60,136,.5);border:none;border-radius:2px}
 .ol-control button::-moz-focus-inner{border:none;padding:0}
 .ol-zoom-extent button{line-height:1.4em}
 .ol-compass{display:block;font-weight:400;font-size:1.2em;will-change:transform}
@@ -60,8 +60,8 @@
 }
 /* Besarkan tombol zoom */
 .ol-zoom button {
-  width: 1.375em;        /* lebar tombol */
-  height: 1.375em;       /* tinggi tombol */
+  width: 1.15em;        /* lebar tombol */
+  height: 1.15em;       /* tinggi tombol */
   line-height: 30px;  /* center icon */
   font-size: 2em;     /* besar tanda + / - */
 }
